@@ -1,0 +1,20 @@
+name: Mustafa-Cloud-Bot
+on:
+  push:
+    branches: [ "main" ]
+  schedule:
+    - cron: '*/30 * * * *' # این یعنی هر ۳۰ دقیقه یکبار ربات را چک کن که بیدار باشد
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    - name: Install dependencies
+      run: pip install web3 requests
+    - name: Run Wealth Bot
+      run: python bot.py
